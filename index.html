@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园药品到期提醒与服药记录系统</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边导航 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">药</div>
+        <div class="brand-text">
+          <h1>校园药箱</h1>
+          <p>到期提醒 · 服药记录</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">▣</span><span>首页仪表盘</span>
+        </button>
+        <button class="nav-item" data-view="medicine">
+          <span class="nav-icon">▤</span><span>药品库</span>
+        </button>
+        <button class="nav-item" data-view="records">
+          <span class="nav-icon">✓</span><span>服药记录</span>
+        </button>
+        <button class="nav-item" data-view="about">
+          <span class="nav-icon">ⓘ</span><span>系统说明</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <p>数据保存在本机浏览器</p>
+        <p>localStorage · 无需联网</p>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">首页仪表盘</h2>
+          <p id="page-sub">查看药品到期预警与今日服药安排</p>
+        </div>
+        <div class="topbar-right">
+          <span class="today" id="today-label"></span>
+          <button class="btn btn-primary" id="btn-add-top">＋ 添加药品</button>
+        </div>
+      </header>
+
+      <!-- 仪表盘 -->
+      <section class="view active" id="view-dashboard">
+        <div class="stat-grid" id="stat-grid"></div>
+
+        <div class="dash-cols">
+          <div class="card">
+            <div class="card-head">
+              <h3>到期预警</h3>
+              <button class="link-btn" data-goto="medicine">查看全部 →</button>
+            </div>
+            <div id="dash-expiry" class="warn-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>今日服药</h3>
+              <button class="link-btn" data-goto="records">服药记录 →</button>
+            </div>
+            <div id="dash-today" class="today-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>近 7 天服药依从率</h3></div>
+          <div id="dash-chart" class="bar-chart"></div>
+        </div>
+      </section>
+
+      <!-- 药品库 -->
+      <section class="view" id="view-medicine">
+        <div class="toolbar">
+          <input type="search" id="search-input" class="search-input" placeholder="搜索药品名称、规格或备注…" />
+          <div class="filter-chips" id="status-chips">
+            <button class="chip active" data-status="all">全部</button>
+            <button class="chip" data-status="ok">正常</button>
+            <button class="chip" data-status="soon">即将过期</button>
+            <button class="chip" data-status="expired">已过期</button>
+          </div>
+        </div>
+        <div class="card table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>药品名称</th><th>规格</th><th>剂量 / 频次</th><th>服药时间</th>
+                <th>有效期至</th><th>剩余天数</th><th>状态</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="medicine-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="medicine-empty" hidden>
+            <div class="empty-icon">💊</div>
+            <p>没有符合条件的药品</p>
+            <button class="btn btn-primary" id="btn-add-empty">添加第一种药品</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 服药记录 -->
+      <section class="view" id="view-records">
+        <div class="toolbar">
+          <input type="date" id="record-date" class="date-input" />
+          <button class="btn btn-ghost" id="btn-today">回到今天</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3 id="record-day-title">当日服药计划</h3></div>
+          <div id="record-plan" class="record-list"></div>
+        </div>
+        <div class="dash-cols">
+          <div class="card">
+            <div class="card-head"><h3>近 7 天依从率</h3></div>
+            <div id="record-chart" class="bar-chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>最近打卡记录</h3></div>
+            <div id="record-history" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 系统说明 -->
+      <section class="view" id="view-about">
+        <div class="card about-card">
+          <h3>系统简介</h3>
+          <p>本系统面向在校学生与家庭日常用药管理，解决常备药品容易过期、按时服药容易遗漏的问题。系统提供药品录入、到期三档预警、今日服药提醒、服药打卡与依从率统计等功能，数据仅保存在当前浏览器的 localStorage 中，无需服务器与网络，刷新或关闭页面后数据不会丢失。</p>
+          <h3>核心功能</h3>
+          <ul>
+            <li>药品信息管理：名称、规格、剂量、频次、服药时间点、购买日期、有效期与备注。</li>
+            <li>到期智能预警：按剩余天数分为正常（&gt;30 天）、即将过期（0–30 天）、已过期（&lt;0 天）三档。</li>
+            <li>今日服药提醒：根据服药时间点自动生成当日计划，支持一键打卡与撤销。</li>
+            <li>服药记录与依从率：按日期保存打卡记录，统计近 7 天按时服药比例。</li>
+            <li>搜索与筛选：按名称、规格、备注模糊搜索，并按状态筛选。</li>
+          </ul>
+          <h3>技术栈与运行方式</h3>
+          <p>HTML5 + CSS3 + 原生 JavaScript（ES6），无第三方依赖；使用 localStorage 持久化数据。直接用浏览器打开 <code>index.html</code> 即可运行，也可使用 <code>python3 -m http.server</code> 启动本地静态服务器访问。</p>
+          <h3>AI 工具使用声明</h3>
+          <p>本系统在需求分析、功能设计、提示词设计、代码生成、调试与测试用例设计环节使用豆包（Doubao）辅助完成；系统选题、数据结构设计、人工判断、测试结论与报告总结由本人独立完成。关键提示词见项目 <code>prompts/关键提示词记录.md</code> 与课程设计报告第 5 章。</p>
+          <h3>数据与隐私说明</h3>
+          <p>所有药品与打卡数据均存储于本机浏览器，不上传服务器；清除浏览器站点数据会导致记录丢失，建议定期通过“导出数据”备份（扩展功能）。本系统仅用于个人用药记录与提醒，不能替代医生诊断与药师指导，过期药品请勿服用。</p>
+          <div class="about-actions">
+            <button class="btn btn-ghost" id="btn-seed">恢复演示数据</button>
+            <button class="btn btn-danger-ghost" id="btn-clear">清空全部数据</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 添加/编辑药品弹窗 -->
+  <div class="modal-mask" id="modal-mask" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">添加药品</h3>
+        <button class="modal-close" id="modal-close">×</button>
+      </div>
+      <form id="medicine-form" class="modal-body">
+        <input type="hidden" id="f-id" />
+        <div class="form-row">
+          <label>药品名称 <span class="req">*</span></label>
+          <input type="text" id="f-name" placeholder="如：维生素 C 片" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>规格</label>
+            <input type="text" id="f-spec" placeholder="如：100mg/片" />
+          </div>
+          <div class="form-row">
+            <label>每次剂量</label>
+            <input type="text" id="f-dose" placeholder="如：1 片" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>每日频次</label>
+            <input type="text" id="f-frequency" placeholder="如：2 次/日" />
+          </div>
+          <div class="form-row">
+            <label>购买日期</label>
+            <input type="date" id="f-buy" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>有效期至 <span class="req">*</span></label>
+            <input type="date" id="f-expire" required />
+          </div>
+          <div class="form-row">
+            <label>服药时间点</label>
+            <div class="time-list" id="f-times"></div>
+            <button type="button" class="btn btn-mini" id="btn-add-time">＋ 添加时间点</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>备注</label>
+          <textarea id="f-note" rows="2" placeholder="如：饭后服用，避免与牛奶同服"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="btn-cancel">取消</button>
+          <button type="submit" class="btn btn-primary">保存药品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "id": "TC01",
+      "name": "首页仪表盘统计卡片渲染",
+      "pass": true,
+      "detail": "统计值=['8', '3', '1', '13']"
+    },
+    {
+      "id": "TC02",
+      "name": "到期预警列表展示",
+      "pass": true,
+      "detail": "预警条目=6"
+    },
+    {
+      "id": "TC03",
+      "name": "今日服药计划生成",
+      "pass": true,
+      "detail": "今日计划=16条"
+    },
+    {
+      "id": "TC04",
+      "name": "药品库列表加载演示数据",
+      "pass": true,
+      "detail": "药品行数=8"
+    },
+    {
+      "id": "TC06",
+      "name": "必填项校验（空名称拦截）",
+      "pass": true,
+      "detail": "弹窗保持打开"
+    },
+    {
+      "id": "TC07",
+      "name": "新增药品后列表刷新",
+      "pass": true,
+      "detail": "新增后行数=9"
+    },
+    {
+      "id": "TC08",
+      "name": "按名称模糊搜索",
+      "pass": true,
+      "detail": "搜索结果=1行"
+    },
+    {
+      "id": "TC09",
+      "name": "按“已过期”状态筛选",
+      "pass": true,
+      "detail": "过期行=1"
+    },
+    {
+      "id": "TC10",
+      "name": "服药计划与近7天图表",
+      "pass": true,
+      "detail": "计划=17条, 柱状=7"
+    },
+    {
+      "id": "TC11",
+      "name": "服药打卡并持久化",
+      "pass": true,
+      "detail": "已服标签 3->4"
+    },
+    {
+      "id": "TC12",
+      "name": "撤销打卡",
+      "pass": true,
+      "detail": "撤销后已服标签=3"
+    },
+    {
+      "id": "TC13",
+      "name": "刷新后 localStorage 数据保留",
+      "pass": true,
+      "detail": "刷新后行数=9"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "load_ms": 580,
+  "screenshots": [
+    "01_dashboard.png",
+    "02_medicine.png",
+    "03_add_modal.png",
+    "09_after_add.png",
+    "04_search.png",
+    "05_filter_expired.png",
+    "06_records.png",
+    "07_checkin.png",
+    "08_about.png"
+  ],
+  "all_pass": true
+}

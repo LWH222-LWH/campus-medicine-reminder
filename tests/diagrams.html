@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif; }
+  body { background:#fff; padding:28px; width:1240px; }
+  .diagram { width:1184px; background:#fff; border:1px solid #e5eaf0; border-radius:16px; padding:26px 30px 30px; margin-bottom:34px; }
+  .d-title { font-size:22px; font-weight:800; color:#0b3b36; text-align:center; margin-bottom:6px; }
+  .d-sub { font-size:13px; color:#6b7280; text-align:center; margin-bottom:22px; }
+  .layer { border:2px solid #0e9f8a; border-radius:14px; padding:16px 18px; margin-bottom:0; background:#f2faf8; }
+  .layer-name { display:inline-block; background:#0e9f8a; color:#fff; font-size:14px; font-weight:700; padding:4px 14px; border-radius:999px; margin-bottom:12px; }
+  .layer-desc { font-size:12.5px; color:#0b7d6d; margin-left:10px; }
+  .boxes { display:flex; gap:12px; flex-wrap:wrap; }
+  .box { flex:1; min-width:150px; background:#fff; border:1px solid #bfe3dc; border-radius:10px; padding:11px 12px; text-align:center; font-size:13.5px; color:#1f2937; font-weight:600; line-height:1.5; }
+  .box small { display:block; font-weight:400; color:#6b7280; font-size:11.5px; margin-top:3px; }
+  .arrow { text-align:center; color:#0e9f8a; font-size:24px; line-height:1; margin:6px 0; font-weight:800; }
+  .ai-layer { border:2px dashed #d97706; background:#fff8ec; border-radius:14px; padding:14px 18px; margin-top:6px; }
+  .ai-layer .layer-name { background:#d97706; }
+  .ai-layer .box { border-color:#f0d3a8; }
+  .ai-layer .layer-desc { color:#b45309; }
+
+  /* 功能结构树 */
+  .tree-root { width:340px; margin:0 auto 26px; background:linear-gradient(135deg,#0e9f8a,#0b7d6d); color:#fff; text-align:center; font-size:17px; font-weight:800; padding:15px 18px; border-radius:14px; box-shadow:0 8px 20px rgba(14,159,138,.3); }
+  .tree-line { width:2px; height:22px; background:#9ccfc7; margin:0 auto; }
+  .branches { display:flex; gap:16px; justify-content:center; }
+  .branch { flex:1; max-width:270px; }
+  .branch-head { background:#e6f6f3; border:1.5px solid #0e9f8a; color:#0b3b36; text-align:center; font-size:15px; font-weight:800; padding:10px 8px; border-radius:10px; margin-bottom:10px; }
+  .leaf { background:#fff; border:1px solid #d7e6e2; border-radius:9px; padding:9px 11px; font-size:12.8px; color:#374151; margin-bottom:8px; line-height:1.45; }
+  .leaf b { color:#0b7d6d; }
+</style>
+</head>
+<body>
+
+  <!-- 图 4-1 总体架构 -->
+  <div class="diagram" id="arch">
+    <div class="d-title">图 4-1 系统总体架构图</div>
+    <div class="d-sub">Browser-side Single-Page Application · 纯前端三层结构 + AI 辅助开发</div>
+
+    <div class="layer">
+      <span class="layer-name">表现层</span><span class="layer-desc">浏览器端 SPA（HTML5 + CSS3 + 原生 JavaScript）</span>
+      <div class="boxes" style="margin-top:10px;">
+        <div class="box">首页仪表盘<small>统计卡片 / 到期预警 / 今日服药 / 依从率图</small></div>
+        <div class="box">药品库<small>列表 / 搜索 / 状态筛选 / 增删改查</small></div>
+        <div class="box">服药记录<small>每日计划 / 打卡 / 历史 / 图表</small></div>
+        <div class="box">系统说明<small>功能 / 技术栈 / AI 声明 / 数据管理</small></div>
+      </div>
+    </div>
+    <div class="arrow">▲ 事件交互 / 页面渲染　　▼ 调用业务方法</div>
+
+    <div class="layer">
+      <span class="layer-name">业务逻辑层</span><span class="layer-desc">js/app.js 前端模块（无后端、无外部 API）</span>
+      <div class="boxes" style="margin-top:10px;">
+        <div class="box">药品 CRUD<small>新增 / 编辑 / 删除 / 校验</small></div>
+        <div class="box">到期预警引擎<small>剩余天数 / 三档状态判定</small></div>
+        <div class="box">服药计划生成<small>按时间点展开当日计划</small></div>
+        <div class="box">打卡与统计<small>打卡 / 撤销 / 近 7 天依从率</small></div>
+        <div class="box">搜索与筛选<small>关键词模糊匹配 / 状态过滤</small></div>
+      </div>
+    </div>
+    <div class="arrow">▲ 读写数据　　▼ 返回结果</div>
+
+    <div class="layer">
+      <span class="layer-name">数据持久层</span><span class="layer-desc">浏览器 localStorage（键：campus_medicine_data_v1）</span>
+      <div class="boxes" style="margin-top:10px;">
+        <div class="box">药品数据<small>名称 / 规格 / 剂量 / 频次 / 时间 / 有效期 / 备注</small></div>
+        <div class="box">打卡记录<small>药品ID|日期|时间 → 状态与打卡时间</small></div>
+        <div class="box">演示数据<small>首次打开自动播种 8 种药品与历史打卡</small></div>
+      </div>
+    </div>
+
+    <div class="ai-layer">
+      <span class="layer-name">AI 辅助开发层</span><span class="layer-desc">豆包 Doubao：需求分析 · 提示词设计 · 代码生成 · 缺陷调试 · 测试用例 · 报告撰写</span>
+      <div class="boxes" style="margin-top:10px;">
+        <div class="box">需求与选题<small>场景边界 / 功能清单 / 可行性</small></div>
+        <div class="box">代码与界面<small>HTML/CSS/JS 生成与迭代</small></div>
+        <div class="box">测试与截图<small>Playwright 用例 / 真实浏览器截图</small></div>
+        <div class="box">文档与报告<small>结构 / 图表 / 参考文献 / 声明</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图 4-2 功能结构 -->
+  <div class="diagram" id="func">
+    <div class="d-title">图 4-2 系统功能结构图</div>
+    <div class="d-sub">校园药品到期提醒与服药记录系统</div>
+    <div class="tree-root">校园药品到期提醒与服药记录系统</div>
+    <div class="tree-line"></div>
+    <div class="branches">
+      <div class="branch">
+        <div class="branch-head">首页仪表盘</div>
+        <div class="leaf"><b>统计概览</b>：药品总数、即将过期、已过期、今日待服</div>
+        <div class="leaf"><b>到期预警</b>：按剩余天数排序，红/橙/绿三档提示</div>
+        <div class="leaf"><b>今日服药</b>：当日计划与一键打卡</div>
+        <div class="leaf"><b>依从率图</b>：近 7 天服药完成率柱状图</div>
+      </div>
+      <div class="branch">
+        <div class="branch-head">药品库</div>
+        <div class="leaf"><b>药品管理</b>：新增、编辑、删除药品信息</div>
+        <div class="leaf"><b>关键词搜索</b>：名称 / 规格 / 备注模糊匹配</div>
+        <div class="leaf"><b>状态筛选</b>：全部 / 正常 / 即将过期 / 已过期</div>
+        <div class="leaf"><b>到期标识</b>：有效期、剩余天数与状态标签</div>
+      </div>
+      <div class="branch">
+        <div class="branch-head">服药记录</div>
+        <div class="leaf"><b>每日计划</b>：按日期查看当日全部服药时间点</div>
+        <div class="leaf"><b>打卡 / 撤销</b>：标记已服或撤销误操作</div>
+        <div class="leaf"><b>依从率统计</b>：近 7 天柱状图与总体完成率</div>
+        <div class="leaf"><b>历史记录</b>：最近打卡记录倒序展示</div>
+      </div>
+      <div class="branch">
+        <div class="branch-head">系统说明</div>
+        <div class="leaf"><b>功能介绍</b>：系统定位与使用流程</div>
+        <div class="leaf"><b>技术栈</b>：HTML / CSS / JS / localStorage</div>
+        <div class="leaf"><b>AI 声明</b>：AI 工具使用范围与人工核验</div>
+        <div class="leaf"><b>数据管理</b>：恢复演示数据 / 清空全部数据</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
